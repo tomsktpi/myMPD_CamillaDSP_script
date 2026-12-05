@@ -68,7 +68,7 @@
 | ![Интерфейс myMPD](img/myMPD_home.png) | ![Интерфейс CamillaGUI](img/camilla_files.png) |
 
 стили для узкой панели 
- ![Интерфейс myMPD](myMPD_tach_panel.png)
+ ![Интерфейс myMPD](img/myMPD_tach_panel.png)
 
 ## Структура директорий после установки
 
