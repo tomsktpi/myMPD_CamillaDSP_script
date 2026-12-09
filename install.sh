@@ -40,11 +40,31 @@ chmod +x /usr/local/bin/yt-dlp
 ln -sf /usr/local/bin/yt-dlp /usr/local/bin/youtube-dl
 
 echo "=== 4. Установка CamillaDSP v3.0.1 ==="
+ARCH=$(uname -m)
+case "$ARCH" in
+  x86_64|amd64)
+    CDSP_ARCH="amd64"
+    ;;
+  aarch64|arm64)
+    CDSP_ARCH="aarch64"
+    ;;
+  armv7l|armv7)
+    CDSP_ARCH="armv7"
+    ;;
+  armv6l|armv6)
+    CDSP_ARCH="armv6"
+    ;;
+  *)
+    echo "Ошибка: неподдерживаемая архитектура процессора ($ARCH)"
+    exit 1
+    ;;
+esac
+
 mkdir -p /opt/camilladsp/config /opt/camilladsp/coeffs
 cd /opt/camilladsp
-wget -q https://github.com/HEnquist/camilladsp/releases/download/v3.0.1/camilladsp-linux-aarch64.tar.gz
-tar -xzf camilladsp-linux-aarch64.tar.gz
-rm -f camilladsp-linux-aarch64.tar.gz
+wget -q "https://github.com{CDSP_ARCH}.tar.gz"
+tar -xzf "camilladsp-linux-${CDSP_ARCH}.tar.gz"
+rm -f "camilladsp-linux-${CDSP_ARCH}.tar.gz"
 chmod +x /opt/camilladsp/camilladsp
 
 echo "=== 5. Установка CamillaGUI v3.0.1 ==="
