@@ -62,7 +62,7 @@ esac
 
 mkdir -p /opt/camilladsp/config /opt/camilladsp/coeffs
 cd /opt/camilladsp
-wget -q "https://github.com{CDSP_ARCH}.tar.gz"
+wget -q "https://github.com/HEnquist/camilladsp/releases/download/v3.0.1/camilladsp-linux-${CDSP_ARCH}.tar.gz"
 tar -xzf "camilladsp-linux-${CDSP_ARCH}.tar.gz"
 rm -f "camilladsp-linux-${CDSP_ARCH}.tar.gz"
 chmod +x /opt/camilladsp/camilladsp
